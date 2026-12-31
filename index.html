@@ -250,6 +250,8 @@ body.drag-modals .modal-header button,body.drag-modals .modal-header input,body.
 @media(max-width:600px){.hc-g{gap:3px}.hc-c{padding:4px;min-height:62px}.hc-c span{font-size:.66em}.hc-l{display:none}}
 .rd-c-seq{--rdc:#0f766e;--rdf:#e0f2f0}@media(max-width:600px){#bilanTabs button{padding:7px 8px;font-size:12.5px;gap:0}#bilanTabs button .material-icons{display:none}}.sa-tot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.sa-tot b{font-size:1.7em;line-height:1}.sa-tot>div{flex:1 1 220px;font-size:.85em;color:var(--text-light)}.sa-b{position:relative;height:12px;border-radius:6px;background:#e2e8ee}.sa-b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c,var(--rdc))}.sa-b u{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--text)}.sa-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 24px}.sa-l{display:grid;grid-template-columns:minmax(0,150px) minmax(50px,1fr) 44px 84px;gap:10px;align-items:center;font-size:.85em}.sa-l small{display:block;color:var(--text-light)}.sa-l .sq-e{line-height:1.2}@media(max-width:600px){.sa-l{grid-template-columns:minmax(0,108px) minmax(36px,1fr) 40px 70px;gap:7px;font-size:.8em}}
 .sq-rap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fdf3e2;border:1px solid #efd3a2;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.9em}@media(max-width:600px){.sq-r{grid-template-columns:116px 1fr}.sq-n{padding:7px 8px}}
+/* Téléphone : la page ne dépasse jamais la largeur de l'écran, le menu occupe toute la hauteur */
+@media(max-width:768px){.main{min-width:0}.liste-bogies{overflow-x:auto}.sidebar{height:100dvh}.sidebar.open{box-shadow:0 0 0 100vmax rgba(16,32,48,.45)}.rd-pl{table-layout:fixed}.rd-pl th{white-space:normal;overflow-wrap:break-word;vertical-align:top}.rd-pl thead th:first-child{width:32%}}
 </style>
 </head>
 <body>
@@ -421,6 +423,8 @@ function _routePeutAppliquer(){if(_routeInit===undefined)return;if(!_routeDataOk
 window.addEventListener('hashchange',()=>{if(location.hash===_routeSelf)return;const r=_routeParse();if(!_routeUserOk||!_routeDataOk){_routeInit=r;_routePeutAppliquer();return;}_appliquerRoute(r);});
 function replierMenu(v){document.body.classList.toggle('sb-replie',!!v);try{localStorage.setItem('janus_menuReplie',v?'1':'0');}catch(_){}}(function(){try{if(localStorage.getItem('janus_menuReplie')==='1'){if(document.body)document.body.classList.add('sb-replie');else document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('sb-replie');});}}catch(_){}})();
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+/* Téléphone : un appui à côté du menu le referme */
+document.addEventListener('click',e=>{const m=document.getElementById('sidebar');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('.btn-menu-mobile')){m.classList.remove('open');e.preventDefault();e.stopPropagation();}},true);
 /* ════════════════════════════════════════════════════════════
    CHAPITRE 3 · KANBAN, CALENDRIER & VUES
    ════════════════════════════════════════════════════════════ */
